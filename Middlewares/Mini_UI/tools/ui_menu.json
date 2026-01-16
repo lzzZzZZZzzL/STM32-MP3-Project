@@ -1,0 +1,290 @@
+{
+  "include": "Middlewares/Mini_UI/core/mini_ui.h",
+  "name": "root",
+  "type": "UI_COMP_NONE",
+  "children": [
+    {
+      "name": "时钟",
+      "type": "UI_COMP_NONE",
+      "children": [],
+      "handler": "ui_user_clock"
+    },
+    {
+      "name": "音乐",
+      "type": "UI_COMP_FILE_BROWSER",
+      "children": [
+        {
+          "name": "文件浏览",
+          "type": "UI_COMP_FILE_BROWSER",
+          "children": [],
+          "comp_data": null,
+          "handler": "ui_play_music"
+        }
+      ],
+      "comp_data": null,
+      "handler": "ui_play_music"
+    },
+    {
+      "name": "阅读",
+      "type": "UI_COMP_FILE_BROWSER",
+      "children": [
+        {
+          "name": "文件浏览",
+          "type": "UI_COMP_FILE_BROWSER",
+          "children": [],
+          "comp_data": null,
+          "handler": "ui_read_txt"
+        }
+      ],
+      "comp_data": null,
+      "handler": "ui_read_txt"
+    },
+    {
+      "name": "背单词",
+      "type": "UI_COMP_FILE_BROWSER",
+      "children": [
+        {
+          "name": "文件浏览",
+          "type": "UI_COMP_FILE_BROWSER",
+          "children": [],
+          "comp_data": null,
+          "handler": "ui_study_vocab"
+        }
+      ],
+      "comp_data": null,
+      "handler": "ui_study_vocab"
+    },
+    {
+      "name": "系统设置",
+      "type": "UI_COMP_NONE",
+      "children": [
+        {
+          "name": "时间设置",
+          "type": "UI_COMP_NONE",
+          "children": [
+            {
+              "name": "年份",
+              "type": "UI_COMP_SLIDER",
+              "children": [],
+              "comp_data": {
+                "min": 1970,
+                "max": 2100,
+                "step": 1,
+                "timeout_ms": 1500,
+                "unit": ""
+              },
+              "var_header": "System/RTC/rtc.h",
+              "handler": "ui_rtc_set_year",
+              "var_name": "rtc_time.year"
+            },
+            {
+              "name": "月份",
+              "type": "UI_COMP_SLIDER",
+              "children": [],
+              "comp_data": {
+                "min": 1,
+                "max": 12,
+                "step": 1,
+                "timeout_ms": 1500,
+                "unit": ""
+              },
+              "var_header": "System/RTC/rtc.h",
+              "var_name": "rtc_time.month",
+              "handler": "ui_rtc_set_month"
+            },
+            {
+              "name": "日期",
+              "type": "UI_COMP_SLIDER",
+              "children": [],
+              "comp_data": {
+                "min": 1,
+                "max": 31,
+                "step": 1,
+                "timeout_ms": 1500,
+                "unit": ""
+              },
+              "var_header": "System/RTC/rtc.h",
+              "var_name": "rtc_time.day",
+              "handler": "ui_rtc_set_day"
+            },
+            {
+              "name": "星期",
+              "type": "UI_COMP_SLIDER",
+              "children": [],
+              "comp_data": {
+                "min": 1,
+                "max": 7,
+                "step": 1,
+                "timeout_ms": 1500,
+                "unit": ""
+              },
+              "var_header": "System/RTC/rtc.h",
+              "var_name": "rtc_time.week",
+              "handler": "ui_rtc_set_week"
+            },
+            {
+              "name": "小时",
+              "type": "UI_COMP_SLIDER",
+              "children": [],
+              "comp_data": {
+                "min": 0,
+                "max": 23,
+                "step": 1,
+                "timeout_ms": 1500,
+                "unit": ""
+              },
+              "var_header": "System/RTC/rtc.h",
+              "var_name": "rtc_time.hour",
+              "handler": "ui_rtc_set_hour"
+            },
+            {
+              "name": "分钟",
+              "type": "UI_COMP_SLIDER",
+              "children": [],
+              "comp_data": {
+                "min": 0,
+                "max": 59,
+                "step": 1,
+                "timeout_ms": 1500,
+                "unit": ""
+              },
+              "var_header": "System/RTC/rtc.h",
+              "var_name": "rtc_time.min",
+              "handler": "ui_rtc_set_min"
+            },
+            {
+              "name": "秒",
+              "type": "UI_COMP_SLIDER",
+              "children": [],
+              "comp_data": {
+                "min": 0,
+                "max": 59,
+                "step": 1,
+                "timeout_ms": 1500,
+                "unit": ""
+              },
+              "var_header": "System/RTC/rtc.h",
+              "var_name": "rtc_time.sec",
+              "handler": "ui_rtc_set_sec"
+            }
+          ]
+        },
+        {
+          "name": "屏幕设置",
+          "type": "UI_COMP_NONE",
+          "children": [
+            {
+              "name": "亮度",
+              "type": "UI_COMP_SLIDER",
+              "children": [],
+              "comp_data": {
+                "min": 0,
+                "max": 255,
+                "step": 10,
+                "timeout_ms": 1500,
+                "unit": ""
+              },
+              "handler": "ui_oled_set_contrast",
+              "var_header": "App/app_main.h",
+              "var_name": "flash_config.oled_ratio"
+            },
+            {
+              "name": "反色",
+              "type": "UI_COMP_SELECTOR",
+              "children": [],
+              "handler": "ui_oled_set_resverse",
+              "comp_data": {
+                "options": [
+                  "否",
+                  "是"
+                ],
+                "timeout_ms": 1500
+              },
+              "var_header": "App/app_main.h",
+              "var_name": "flash_config.oled_invert"
+            },
+            {
+              "name": "X反转",
+              "type": "UI_COMP_SELECTOR",
+              "children": [],
+              "handler": "ui_oled_set_x",
+              "comp_data": {
+                "options": [
+                  "否",
+                  "是"
+                ],
+                "timeout_ms": 1500
+              },
+              "var_header": "App/app_main.h",
+              "var_name": "flash_config.oled_x_reverse"
+            },
+            {
+              "name": "Y反转",
+              "type": "UI_COMP_SELECTOR",
+              "children": [],
+              "handler": "ui_oled_set_y",
+              "comp_data": {
+                "options": [
+                  "否",
+                  "是"
+                ],
+                "timeout_ms": 1500
+              },
+              "var_header": "App/app_main.h",
+              "var_name": "flash_config.oled_y_reverse"
+            }
+          ]
+        },
+        {
+          "name": "音频设置",
+          "type": "UI_COMP_NONE",
+          "children": [
+            {
+              "name": "输出方式",
+              "type": "UI_COMP_SELECTOR",
+              "children": [],
+              "comp_data": {
+                "options": [
+                  "喇叭",
+                  "耳机"
+                ],
+                "timeout_ms": 1500
+              },
+              "handler": "ui_audio_out_way",
+              "var_header": "App/app_main.h",
+              "var_name": "flash_config.audio_out_way"
+            },
+            {
+              "name": "默认音量",
+              "type": "UI_COMP_SLIDER",
+              "children": [],
+              "comp_data": {
+                "min": 0,
+                "max": 31,
+                "step": 1,
+                "timeout_ms": 2000,
+                "unit": ""
+              },
+              "handler": "audio_volume",
+              "var_header": "App/app_main.h",
+              "var_name": "flash_config.music_volume"
+            }
+          ]
+        },
+        {
+          "name": "保存设置",
+          "type": "UI_COMP_NONE",
+          "children": [],
+          "handler": "config_save"
+        },
+        {
+          "name": "恢复默认设置",
+          "type": "UI_COMP_NONE",
+          "children": [],
+          "handler": "config_reset"
+        }
+      ]
+    }
+  ],
+  "child_num": 5
+}
